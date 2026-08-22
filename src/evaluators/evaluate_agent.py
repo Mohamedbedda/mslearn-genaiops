@@ -332,8 +332,8 @@ def retrieve_and_display_results(eval_object, run):
     }
 
     for item in scored_items:
-        if hasattr(item, "evaluator_outputs"):
-            for output in item.evaluator_outputs:
+        if hasattr(item, "results"): # evaluator_outputs does not exist : results is the correct attribute https://developers.openai.com/api/reference/python/resources/evals/subresources/runs/subresources/output_items/methods/list
+            for output in item.results:
                 if output.name in scores and hasattr(output, "score"):
                     scores[output.name].append(output.score)
 
